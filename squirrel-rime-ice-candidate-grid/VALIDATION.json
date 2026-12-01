@@ -1,0 +1,44 @@
+{
+  "artifact_status": "Source prototype; no macOS binary included",
+  "base_commit": "5304e300cf5c57eb25b0541440aaf3c9921168b6",
+  "environment": "Linux; no Swift compiler, Xcode or macOS SDK",
+  "build_script_revision": {
+    "date": "2026-12-01",
+    "recommended_toolchain_for_macos_27_2_1": "Xcode 27.2; local compilation still required",
+    "accepted_xcode_versions": "26.x with minor >= 5, or 27.x",
+    "minimum_macos_sdk_major": 26,
+    "app_architecture": "Native arm64 or x86_64; Apple silicon detected even in a Rosetta shell",
+    "feature_patch_changed": false,
+    "shell_simulation_checks_passed": 19,
+    "shell_simulation_scope": "Xcode version acceptance/rejection, full Xcode failure, missing/old SDK, explicit developer directory, native architecture and Linux guard; no downloads, compilation or installation"
+  },
+  "completed_checks": [
+    "git diff --check passed",
+    "Patch applied cleanly to a fresh worktree at the pinned base commit",
+    "All 9 patched files exactly matched the authored source after application",
+    "Xcode project parsed and new source file references included",
+    "YAML parsed; candidate_grid defaults to false and candidate_grid_rows to 5",
+    "bash -n passed for build and state-test scripts",
+    "Build script refuses Linux before creating a build directory",
+    "Tree-sitter found no newly introduced syntax errors in changed Swift source and tests; existing regex grammar errors in upstream SquirrelTheme.swift are unchanged",
+    "Revised build script passed bash -n and 19 focused Linux shell simulations; macOS Bash 3.2 compatibility received source review only"
+  ],
+  "not_executed": [
+    "Swift state tests: runner exited 127 because swiftc is unavailable",
+    "Full Xcode build and Swift/AppKit type checking",
+    "Code signing/notarization and installation",
+    "macOS input, mouse, multi-monitor, theme and lifecycle validation"
+  ],
+  "patch_sha256": "213a5108fa494637b6285b850ed41b56e4780555b0b5b890eed97f3124d437e5",
+  "changed_files": [
+    "Squirrel.xcodeproj/project.pbxproj",
+    "data/squirrel.yaml",
+    "sources/CandidateGridState.swift",
+    "sources/SquirrelGridView.swift",
+    "sources/SquirrelInputController.swift",
+    "sources/SquirrelPanel.swift",
+    "sources/SquirrelTheme.swift",
+    "tests/CandidateGridStateTests.swift",
+    "tests/run-grid-state-tests.sh"
+  ]
+}
